@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>QuickNotes Pro</title>
+    <style>
+      body {
+        width: 300px;
+        padding: 10px;
+        font-family: Arial, sans-serif;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      #themeToggle {
+        background: none;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+      }
+
+      #search {
+        width: 100%;
+        padding: 6px;
+        margin: 10px 0;
+      }
+
+      #notesList div {
+        padding: 8px;
+        background: #f2f2f2;
+        margin: 5px 0;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+
+      #editorContainer.hidden {
+        display: none;
+      }
+
+      textarea {
+        width: 100%;
+        height: 150px;
+      }
+
+      .meta {
+        font-size: 11px;
+        margin: 5px 0;
+        color: gray;
+      }
+
+      /* DARK MODE */
+      .dark {
+        background: #1e1e1e;
+        color: white;
+      }
+
+      .dark #notesList div {
+        background: #333;
+        color: white;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>QuickNotes</h1>
+      <button id="themeToggle">🌙</button>
+    </header>
+
+    <input id="search" type="text" placeholder="Search notes...">
+
+    <div id="notesList"></div>
+
+    <button id="addNote">+ Add Note</button>
+
+    <div id="editorContainer" class="hidden">
+      <textarea id="editor"></textarea>
+      <div class="meta">
+        <span id="timestamp"></span>
+      </div>
+
+      <button id="saveNote">Save</button>
+      <button id="back">Back</button>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
